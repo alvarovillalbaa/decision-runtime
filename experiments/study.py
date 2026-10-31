@@ -44,7 +44,7 @@ def analyze(rows, protocol):
         grouped[row["arm"]].append(row)
     summaries = {}
     for arm, selected in sorted(grouped.items()):
-        latency = sorted(r["response"]["usage"]["elapsed_ms"] for r in selected)
+        latency = sorted(r.get("runtime_wall_ms", r["response"]["usage"]["elapsed_ms"]) for r in selected)
         summaries[arm] = {"scheduled": len(selected), "attempted": len(selected), "unattempted": 0,
             "accepted": sum(r["valid"] for r in selected), "successful_and_valid": sum(r["success"] for r in selected),
             "invalid_accepted": sum(r["response"]["action"] is not None and not r["valid"] for r in selected),
@@ -105,12 +105,14 @@ def run(stage):
                 stage="confirmatory" if stage == "main" else "pilot")
             # This reference is explicitly unvalidated and cannot execute an action.
             raw = adapter.decide(obs, [], 0)["action"]
+            run_started = time.monotonic()
             response = Runtime(ledger).run(req, config, adapter, domain)
+            runtime_wall_ms = (time.monotonic() - run_started) * 1000
             valid = response["action"] is not None and domain.validate(obs, response["action"])
             record_path = ledger / "operations" / digest([req["run_id"], req["request_id"], "decision"]) / "journal.jsonl"
             records = read_journal(record_path)
             rows.append({"group": seed, "arm": arm, "family": family,
-                "request": req, "response": response, "valid": valid,
+                "request": req, "response": response, "valid": valid, "runtime_wall_ms": runtime_wall_ms,
                 "success": valid and response["action"]["action"] == obs["target"],
                 "model_call_ms": sum(r["detail"].get("elapsed_ms", 0) for r in records if r["event"]["stage"] == "model_call"),
                 "parser_reference": {"proposal": raw, "valid": domain.validate(obs, raw),

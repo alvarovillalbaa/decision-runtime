@@ -68,10 +68,13 @@ class Runtime:
         A recovered incomplete operation terminates as uncertain without repeating
         any call. Cross-request side effects are unsupported: tools are read-only.
         """
+        started = time.monotonic()
         request, config = copy.deepcopy(request), copy.deepcopy(config)
         adapter, domain, tools = copy.deepcopy(adapter), copy.deepcopy(domain), copy.deepcopy(tools or {})
         encode(request)
         encode(config)
+        if len(encode(request)) > 65536:
+            raise ValueError("request_too_large")
         if validate(request, "decision-request", root=self.root):
             raise ValueError("invalid_request_contract")
         policy, budget = config["harness"], request["budget"]
@@ -99,6 +102,9 @@ class Runtime:
                 or type(policy["max_calls"]) is not int or not 1 <= policy["max_calls"] <= 16
                 or not 1 <= policy["call_timeout_ms"] <= budget["max_wall_time_ms"]):
             raise ValueError("unsupported_harness_policy")
+        from .policies import harness
+        if set(policy) != set(harness()):
+            raise ValueError("unknown_harness_field")
         if not set(request["allowed_tools"]) <= set(policy["permitted_tools"]) <= tools.keys():
             raise ValueError("unregistered_tool_policy")
         if any(tool["mode"] != "synthetic_read_only" or "$ref" in encode(tool["schema"]).decode()
@@ -123,28 +129,31 @@ class Runtime:
                 or budget["max_spend"]["amount"] > arm["budget"]["max_spend"]["amount"]):
             raise ValueError("budget_escalation")
         observation = read_ref(self.root, request["observation"])
+        if len(encode(observation)) > 65536:
+            raise ValueError("observation_too_large")
         if (request["action_space_id"] != domain.action_space
                 or request["constraints"] != domain.constraints(observation)):
             raise ValueError("domain_contract_mismatch")
         key = digest([request["run_id"], request["request_id"], operation])
         directory = resolve(self.root, "operations/" + key)
         directory.mkdir(parents=True, exist_ok=True)
-        with (directory / "lock").open("a") as lock:
+        lock_path = resolve(self.root, f"operations/{key}/lock")
+        journal_path = resolve(self.root, f"operations/{key}/journal.jsonl")
+        with lock_path.open("a") as lock:
             try:
                 fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
             except BlockingIOError:
                 raise ValueError("operation_in_progress") from None
-            return self._execute(directory / "journal.jsonl", request, config, observation,
-                                 adapter, domain, tools, key, cancel or (lambda: False))
+            return self._execute(journal_path, request, config, observation,
+                                 adapter, domain, tools, key, cancel or (lambda: False), started)
 
-    def _execute(self, path, req, config, obs, adapter, domain, tools, key, cancelled):
+    def _execute(self, path, req, config, obs, adapter, domain, tools, key, cancelled, started):
         records = read_journal(path)
         fingerprint = digest({"request": req, "config": config})
         if records and records[0]["detail"]["fingerprint"] != fingerprint:
             raise ValueError("idempotency_conflict")
         if records and records[-1]["event"]["stage"] == "completion":
             return records[-1]["detail"]["response"]
-        started = time.monotonic()
         budget, policy = req["budget"], config["harness"]
         until = started + min(budget["max_wall_time_ms"] / 1000, utc(req["deadline"]) - time.time())
         usage = {"model_calls": 0, "tool_calls": 0, "input_tokens": 0, "output_tokens": 0}
@@ -164,6 +173,8 @@ class Runtime:
 
         def finish(status, action, reason):
             elapsed = (time.monotonic() - started) * 1000
+            if action is not None and (cancelled() or time.monotonic() >= until):
+                status, action, reason = "error", None, "cancelled" if cancelled() else "deadline"
             response = {"schema_version": "0.1.0", "response_id": "response:" + key,
                         "request_id": req["request_id"], "run_id": req["run_id"],
                         "status": status, "action": action,

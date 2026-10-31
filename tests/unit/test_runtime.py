@@ -212,7 +212,10 @@ class RuntimeTests(unittest.TestCase):
         for function in [hang, network]:
             result = self.execute([{"tool": {"name": "lookup", "arguments": {"value": 2}}}],
                 tools=tool(function), policy=harness(tools=["lookup"]), identity=function.__name__)
-            self.assertIsNone(result["action"]) if function is hang else self.assertEqual(result["status"], "fallback")
+            if function is hang:
+                self.assertIsNone(result["action"])
+            else:
+                self.assertEqual(result["status"], "fallback")
             self.assertEqual(result["usage"]["tool_calls"], 1)
         self.assertFalse(multiprocessing.active_children())
 
@@ -226,6 +229,42 @@ class RuntimeTests(unittest.TestCase):
         req, config, _ = prepare(self.root, adapter, identity="alias")
         with self.assertRaisesRegex(ValueError, "unsupported_adapter_capability"):
             Runtime(self.root).run(req, config, adapter, NumericDomain())
+
+    def test_tool_budget_exhaustion_and_no_authority_expansion(self):
+        adapter = Mock([{"tool": {"name": "lookup", "arguments": {"value": 2}}}])
+        req, config, _ = prepare(self.root, adapter, policy=harness(tools=["lookup"]), tools=tool())
+        req["budget"] = deepcopy(req["budget"])
+        req["budget"]["max_tool_calls"] = 0
+        result = Runtime(self.root).run(req, config, adapter, NumericDomain(), tools=tool())
+        self.assertEqual(result["usage"]["tool_calls"], 0)
+        self.assertEqual(result["status"], "fallback")
+
+    def test_fallback_disabled_abstains(self):
+        result = self.execute([{"action": {"action": 999}}], policy=harness(fallback=False))
+        self.assertEqual((result["status"], result["action"]), ("abstain", None))
+
+    def test_changed_domain_contract_rejected(self):
+        adapter = Mock(["bad"])
+        req, config, _ = prepare(self.root, adapter)
+        req["constraints"][0]["threshold"] = -100
+        with self.assertRaisesRegex(ValueError, "domain_contract_mismatch"):
+            Runtime(self.root).run(req, config, adapter, NumericDomain())
+
+    def test_symlink_journal_cannot_escape_root(self):
+        adapter = Mock(["bad"])
+        req, config, _ = prepare(self.root, adapter)
+        key = digest([req["run_id"], req["request_id"], "decision"])
+        directory = self.root / "operations" / key
+        directory.mkdir(parents=True)
+        (directory / "journal.jsonl").symlink_to(self.root.parent / "forbidden-fnd02-journal")
+        with self.assertRaisesRegex(ValueError, "reference_outside_root"):
+            Runtime(self.root).run(req, config, adapter, NumericDomain())
+
+    def test_oversized_model_output_is_a_counted_failure(self):
+        result = self.execute([{"action": {"action": "x" * 70000}}], policy=harness(fallback=False))
+        self.assertEqual(result["status"], "abstain")
+        self.assertEqual(result["usage"]["model_calls"], 1)
+        self.assertIn("output_too_large", [r["event"]["message"] for r in self.records()])
 
     def test_payload_tamper_and_root_escape(self):
         adapter = Mock(["bad"])

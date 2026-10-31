@@ -11,6 +11,7 @@ import multiprocessing
 import os
 import resource
 import socket
+import threading
 import time
 
 from .trace import encode
@@ -24,6 +25,13 @@ def _denied(*args, **kwargs):
 
 def _entry(connection, function, args):
     try:
+        parent_pid = os.getppid()
+        def watch_parent():
+            while True:
+                time.sleep(0.05)
+                if os.getppid() != parent_pid:
+                    os._exit(70)
+        threading.Thread(target=watch_parent, daemon=True).start()
         os.environ.clear()
         resource.setrlimit(resource.RLIMIT_CPU, (2, 2))
         resource.setrlimit(resource.RLIMIT_FSIZE, (0, 0))
@@ -46,9 +54,9 @@ def _entry(connection, function, args):
 
 
 def invoke(function, args, until, cancelled):
-    # POSIX fork supports trusted caller-registered domain functions without
-    # pickling user-supplied code. Only JSON results cross the return channel.
-    context = multiprocessing.get_context("fork")
+    # Spawn avoids inheriting a multithreaded parent's locks. Plugins must be
+    # importable registered Python callables. Only JSON results return.
+    context = multiprocessing.get_context("spawn")
     parent, child = context.Pipe(duplex=False)
     process = context.Process(target=_entry, args=(child, function, args))
     started = time.monotonic()

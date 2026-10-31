@@ -1,5 +1,6 @@
 {
-  "version": "fnd02-local-study-v1",
+  "version": "fnd02-local-study-v2",
+  "pilot_deviation": "Pilot v1 used fork workers with a 200ms per-call limit. Main uses spawn workers and 500ms to avoid inherited-thread locks. Pilot source and outcomes retained; latency is not compared across versions. Variance planning concerns task outcomes only.",
   "classification": "Synthetic fixed-schedule estimation; no hosted models, training or population reliability claim",
   "primary_metric": "Correct and independently valid final action over all scheduled group/arm pairs, including abstain/error",
   "control": "alpha-single-1",

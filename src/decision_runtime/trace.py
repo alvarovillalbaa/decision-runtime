@@ -79,6 +79,7 @@ def read_journal(path):
 
 
 def append(path, records, event, detail):
+    created = not path.exists()
     record = {"previous": records[-1]["sha256"] if records else "0" * 64,
               "event": event, "detail": detail}
     record["sha256"] = digest(record)
@@ -86,4 +87,10 @@ def append(path, records, event, detail):
         stream.write(encode(record) + b"\n")
         stream.flush()
         os.fsync(stream.fileno())
+    if created:
+        descriptor = os.open(path.parent, os.O_RDONLY)
+        try:
+            os.fsync(descriptor)
+        finally:
+            os.close(descriptor)
     records.append(record)
