@@ -11,6 +11,9 @@
     "producer_repositories_modified": false
   },
   "evidence": {
+    "docs/clean-export-final.json": {
+      "sha256": "f5612163e1cddb50f4368f941e31b107bbb1e87026ac5b033ee99885f73329e1"
+    },
     "docs/clean-export.json": {
       "sha256": "463f66bcf9fc14770545fe7006a3554014bed69d1e0bd093a8ca3320deac31c3"
     },
@@ -32,14 +35,17 @@
     "cli": "GitHub DNS failure",
     "github_connector": "get_repo returned 404; repository creation tool absent"
   },
-  "observed_at": "2026-10-31T07:47:42.320605+00:00",
+  "observed_at": "2026-10-31T07:50:43.507267+00:00",
+  "outgoing_branch": "fnd02/release",
+  "publication_state": "Remote repository still unavailable (connector 404); user action requested, no PR exists",
   "remaining_required_actions": [
     "Create private remote repository and publish verified source/PR when transport or connector capability permits"
   ],
   "selected_scope": "Complete initial offline research runtime, declared fault fixtures, two actual consumers and frozen local comparison",
   "source_preservation": "Original pilot source/outcomes and failed isolated-export receipt retained; no original main outcomes modified",
-  "source_revision": "1ff129753ae58048d35cf73123bd25b1ccf02c3b",
+  "source_revision": "ec26f0870b1b093e64f59b9ccf4653b9e3267087",
   "spec": "FND-02",
   "status": "LOCAL_VERIFIED_PUBLICATION_PENDING",
-  "storage": "Default 30 GiB reserve retained; no installations or large environments; no prior task exception reused"
+  "storage": "Default 30 GiB reserve retained; no installations or large environments; no prior task exception reused",
+  "temporary_resources_removed": true
 }
