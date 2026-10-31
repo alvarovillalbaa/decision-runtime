@@ -1,4 +1,5 @@
 {
+  "accepted_pr_head": "78ce471d19a5d88c7a115a54fb654077f1c417d7",
   "checks": {
     "consumer_decisions": 26,
     "fresh_installation": false,
@@ -35,19 +36,24 @@
     "cli": "GitHub DNS failure",
     "github_connector": "get_repo returned 404; repository creation tool absent"
   },
-  "observed_at": "2026-10-31T07:54:40.546742+00:00",
+  "merge_commit": "1eb7ae7e9b5cdfa7089a314aa08f20436d2f097d",
+  "observed_at": "2026-10-31T07:57:12.208079+00:00",
   "outgoing_branch": "fnd02/release",
-  "publication_state": "Private repository and exact original commits published; PR #1 open",
+  "publication_state": "Private repository published; PR #1 merged and local main fast-forwarded to the verified merge",
   "pull_request_url": "https://github.com/alvarovillalbaa/decision-runtime/pull/1",
-  "remaining_required_actions": [
-    "Verify final remote head/status and merge PR #1"
-  ],
+  "remaining_required_actions": [],
+  "remote_checks": {
+    "commit_status_count": 0,
+    "configured_check_runs": 0,
+    "hosted_ci_claim": false
+  },
   "repository_url": "https://github.com/alvarovillalbaa/decision-runtime",
   "selected_scope": "Complete initial offline research runtime, declared fault fixtures, two actual consumers and frozen local comparison",
+  "source_distribution_tag": "v0.1.0-source.1",
   "source_preservation": "Original pilot source/outcomes and failed isolated-export receipt retained; no original main outcomes modified",
   "source_revision": "ec26f0870b1b093e64f59b9ccf4653b9e3267087",
   "spec": "FND-02",
-  "status": "RESEARCH_VERIFIED_PR_OPEN",
+  "status": "COMPLETE",
   "storage": "Default 30 GiB reserve retained; no installations or large environments; no prior task exception reused",
   "temporary_resources_removed": true
 }

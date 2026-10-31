@@ -45,5 +45,7 @@ threshold; no installation, large worktree, database or build was attempted.
 Temporary demo/export directories are task-owned and removed after checks.
 
 Research conclusions and containment limits are in reports/research.md and
-docs/runtime.md. A private GitHub publication, PR and merge must be verified
-separately; local commits or an archive do not prove remote publication.
+docs/runtime.md. The private repository and PR #1 are published, and the PR is
+merged. docs/publication.md records the accepted head and verified merge SHA.
+The source distribution is tagged v0.1.0-source.1. There are no configured
+hosted checks; local isolated proof remains distinct from hosted CI.
