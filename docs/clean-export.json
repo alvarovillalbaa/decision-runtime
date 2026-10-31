@@ -1,0 +1,13 @@
+{
+  "fresh_installation": false,
+  "mode": "Gitless source export with explicit existing FND-01 source and read-only installed validator dependencies",
+  "network": "disabled-in-verifier-and-workers",
+  "python": "3.12.14 (main, Aug 12 2026, 13:57:54) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "returncode": 0,
+  "source_archive_sha256": "0f614cd9d6c753235dc8e90b772d080626aa2779a23b7b2e80ec892609b2b6b6",
+  "source_revision": "1ff129753ae58048d35cf73123bd25b1ccf02c3b",
+  "status": "PASS",
+  "stderr": "...........................\n----------------------------------------------------------------------\nRan 27 tests in 10.782s\n\nOK\n",
+  "stdout": "{'stage': 'pilot', 'status': 'PASS', 'decisions': 36, 'model_calls': 38, 'tool_calls': 0, 'events': 244, 'replay': 'archived-responses-and-ledger; fresh deterministic policies checked separately'}\n{'stage': 'main', 'status': 'PASS', 'decisions': 216, 'model_calls': 228, 'tool_calls': 0, 'events': 1464, 'replay': 'archived-responses-and-ledger; fresh deterministic policies checked separately'}\n{'status': 'PASS', 'tests': 27, 'network': 'disabled', 'runtime_from_export': True, 'contracts_dependency': 'explicit-existing-source', 'fresh_installation': False, 'cli_policies': 2}\n",
+  "temporary_resources_removed": true
+}

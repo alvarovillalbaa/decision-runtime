@@ -1,0 +1,19 @@
+{
+  "energy-orchestration": {
+    "revision": "da1ad4df12bcb0e9411cbfd34b3db4bdc881353e",
+    "status": ""
+  },
+  "evaluation-lab": {
+    "revision": "07dc01ee0068e470a53e4f85ae1e790a9baf7836",
+    "status": "",
+    "task_source": {
+      "path": "packs/hand/tasks.json",
+      "selected": "structured_bounds family; original identities and truth seals retained",
+      "sha256": "96917e705e528f754ebb2c9f7b8431691ecf3310ddc59945b1d598c3522952bf"
+    }
+  },
+  "research-contracts": {
+    "revision": "0060f9af3a4158136b546f2b8ca195c49182d498",
+    "status": ""
+  }
+}

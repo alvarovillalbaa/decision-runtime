@@ -1,0 +1,53 @@
+{
+  "checks": {
+    "consumer_decisions": 26,
+    "fresh_installation": false,
+    "invalid_accepted_main": 0,
+    "isolated_tests": 27,
+    "main_decisions": 216,
+    "main_independent_groups": 24,
+    "network_disabled_export": "PASS",
+    "pilot_decisions": 36,
+    "producer_repositories_modified": false
+  },
+  "evidence": {
+    "docs/clean-export-final.json": {
+      "sha256": "f5612163e1cddb50f4368f941e31b107bbb1e87026ac5b033ee99885f73329e1"
+    },
+    "docs/clean-export.json": {
+      "sha256": "463f66bcf9fc14770545fe7006a3554014bed69d1e0bd093a8ca3320deac31c3"
+    },
+    "experiments/freeze.json": {
+      "sha256": "0b1722b58dbe765d54e9e3244d15f89b6333ec6ae3114d0a05437a67974c134d"
+    },
+    "reports/consumers/receipt.json": {
+      "sha256": "5875f94cd23d95b9dc874a773429ab84266bee7cf4a755d876846b41ba4820c8"
+    },
+    "reports/main/analysis.json": {
+      "sha256": "391ce7cd205532c3adbad9f4daeeb03196bc300e52b24e03b57ea6dd3b4033f6"
+    },
+    "reports/main/execution.json": {
+      "sha256": "4b7445df4cf36c462c5480e0daf1b7ebd8da7ac6d9c7c44d1aef46b913deff18"
+    }
+  },
+  "historical_external_limit": {
+    "browser": "Required js execution tool absent from available tools",
+    "cli": "GitHub DNS failure",
+    "github_connector": "get_repo returned 404; repository creation tool absent"
+  },
+  "observed_at": "2026-10-31T07:54:40.546742+00:00",
+  "outgoing_branch": "fnd02/release",
+  "publication_state": "Private repository and exact original commits published; PR #1 open",
+  "pull_request_url": "https://github.com/alvarovillalbaa/decision-runtime/pull/1",
+  "remaining_required_actions": [
+    "Verify final remote head/status and merge PR #1"
+  ],
+  "repository_url": "https://github.com/alvarovillalbaa/decision-runtime",
+  "selected_scope": "Complete initial offline research runtime, declared fault fixtures, two actual consumers and frozen local comparison",
+  "source_preservation": "Original pilot source/outcomes and failed isolated-export receipt retained; no original main outcomes modified",
+  "source_revision": "ec26f0870b1b093e64f59b9ccf4653b9e3267087",
+  "spec": "FND-02",
+  "status": "RESEARCH_VERIFIED_PR_OPEN",
+  "storage": "Default 30 GiB reserve retained; no installations or large environments; no prior task exception reused",
+  "temporary_resources_removed": true
+}

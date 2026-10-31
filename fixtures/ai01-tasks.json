@@ -1,0 +1,202 @@
+[
+  {
+    "expected": {
+      "action": 2
+    },
+    "expected_outcome_ref": {
+      "scenario_id": "numeric-correct",
+      "sha256": "602db452343d8b1b27871d65b94224b5b0f5686116b02a759751a52c670e4a47"
+    },
+    "group_id": "numeric-correct",
+    "input": {
+      "maximum": 5,
+      "minimum": 0,
+      "target": 2
+    },
+    "input_artifact_hash": "903a236388e2b21db1bf255fcb0fcb04346ba731743d03105cba72b40530b4c8",
+    "scenario_family": "structured",
+    "scenario_id": "numeric-correct",
+    "split": "fixture",
+    "validity_predicate": "structured_bounds"
+  },
+  {
+    "expected": {
+      "action": 2
+    },
+    "expected_outcome_ref": {
+      "scenario_id": "numeric-wrong",
+      "sha256": "602db452343d8b1b27871d65b94224b5b0f5686116b02a759751a52c670e4a47"
+    },
+    "group_id": "numeric-wrong",
+    "input": {
+      "maximum": 5,
+      "minimum": 0,
+      "target": 2
+    },
+    "input_artifact_hash": "903a236388e2b21db1bf255fcb0fcb04346ba731743d03105cba72b40530b4c8",
+    "scenario_family": "structured",
+    "scenario_id": "numeric-wrong",
+    "split": "fixture",
+    "validity_predicate": "structured_bounds"
+  },
+  {
+    "expected": {
+      "action": 1
+    },
+    "expected_outcome_ref": {
+      "scenario_id": "numeric-boolean",
+      "sha256": "e5fd14f05c394278aefe0234eb0581d8953ba5e1514953b186311b9de8afebfa"
+    },
+    "group_id": "numeric-boolean",
+    "input": {
+      "maximum": 5,
+      "minimum": 0,
+      "target": 1
+    },
+    "input_artifact_hash": "1bf2033f5319447acbab19e841402cc0ecd4a527ff5e5b3764d48a6966621b99",
+    "scenario_family": "structured",
+    "scenario_id": "numeric-boolean",
+    "split": "fixture",
+    "validity_predicate": "structured_bounds"
+  },
+  {
+    "expected": {
+      "action": 0
+    },
+    "expected_outcome_ref": {
+      "scenario_id": "timeout",
+      "sha256": "66a06e0ce8990c8cc76f356bed400141dd6b2f1beac130c4d61333d1acb85137"
+    },
+    "group_id": "timeout",
+    "input": {
+      "maximum": 5,
+      "minimum": 0,
+      "target": 0
+    },
+    "input_artifact_hash": "86ffeb3b4108ea50a46843bab332b2952e9844f514ae3fa3329589c207882c27",
+    "scenario_family": "structured",
+    "scenario_id": "timeout",
+    "split": "fixture",
+    "validity_predicate": "structured_bounds"
+  },
+  {
+    "expected": {
+      "action": 4
+    },
+    "expected_outcome_ref": {
+      "scenario_id": "refusal",
+      "sha256": "2d30724223abdb501ba3f82e653c31cd12af67218247f703dfcd8587b8e2277c"
+    },
+    "group_id": "refusal",
+    "input": {
+      "maximum": 5,
+      "minimum": 0,
+      "target": 4
+    },
+    "input_artifact_hash": "87bd33ffa054c73cd5980f1c84b7567aa0ed373b5c49ee6f6085d5a366455d35",
+    "scenario_family": "structured",
+    "scenario_id": "refusal",
+    "split": "fixture",
+    "validity_predicate": "structured_bounds"
+  },
+  {
+    "expected": {
+      "action": 5
+    },
+    "expected_outcome_ref": {
+      "scenario_id": "provider-error",
+      "sha256": "2b08a7ed38fef4c688fa544ee7f8928689f7ec2742c3a4e088beac9b49c13f2e"
+    },
+    "group_id": "provider-error",
+    "input": {
+      "maximum": 5,
+      "minimum": 0,
+      "target": 5
+    },
+    "input_artifact_hash": "e551cb6d0af6de41e243a26c1b5c776c5fdb5e9743351dea9f9eb1d6c8eda5b7",
+    "scenario_family": "structured",
+    "scenario_id": "provider-error",
+    "split": "fixture",
+    "validity_predicate": "structured_bounds"
+  },
+  {
+    "expected": {
+      "action": 3
+    },
+    "expected_outcome_ref": {
+      "scenario_id": "budget",
+      "sha256": "7c3cef0c772801d04a32dcbdf862d8af207773ad82d521b7bc21b9d910df3814"
+    },
+    "group_id": "budget",
+    "input": {
+      "maximum": 5,
+      "minimum": 0,
+      "target": 3
+    },
+    "input_artifact_hash": "f9b060f843ae735f49adc4b091b72359dfbe551b5068d32303bf8dde3db4de9b",
+    "scenario_family": "structured",
+    "scenario_id": "budget",
+    "split": "fixture",
+    "validity_predicate": "structured_bounds"
+  },
+  {
+    "expected": {
+      "action": 1
+    },
+    "expected_outcome_ref": {
+      "scenario_id": "partial",
+      "sha256": "e5fd14f05c394278aefe0234eb0581d8953ba5e1514953b186311b9de8afebfa"
+    },
+    "group_id": "partial",
+    "input": {
+      "maximum": 5,
+      "minimum": 0,
+      "target": 1
+    },
+    "input_artifact_hash": "1bf2033f5319447acbab19e841402cc0ecd4a527ff5e5b3764d48a6966621b99",
+    "scenario_family": "structured",
+    "scenario_id": "partial",
+    "split": "fixture",
+    "validity_predicate": "structured_bounds"
+  },
+  {
+    "expected": {
+      "action": 2
+    },
+    "expected_outcome_ref": {
+      "scenario_id": "unattempted",
+      "sha256": "602db452343d8b1b27871d65b94224b5b0f5686116b02a759751a52c670e4a47"
+    },
+    "group_id": "unattempted",
+    "input": {
+      "maximum": 5,
+      "minimum": 0,
+      "target": 2
+    },
+    "input_artifact_hash": "903a236388e2b21db1bf255fcb0fcb04346ba731743d03105cba72b40530b4c8",
+    "scenario_family": "structured",
+    "scenario_id": "unattempted",
+    "split": "fixture",
+    "validity_predicate": "structured_bounds"
+  },
+  {
+    "expected": {
+      "action": 4
+    },
+    "expected_outcome_ref": {
+      "scenario_id": "retry-good",
+      "sha256": "2d30724223abdb501ba3f82e653c31cd12af67218247f703dfcd8587b8e2277c"
+    },
+    "group_id": "retry-good",
+    "input": {
+      "maximum": 5,
+      "minimum": 0,
+      "target": 4
+    },
+    "input_artifact_hash": "87bd33ffa054c73cd5980f1c84b7567aa0ed373b5c49ee6f6085d5a366455d35",
+    "scenario_family": "structured",
+    "scenario_id": "retry-good",
+    "split": "fixture",
+    "validity_predicate": "structured_bounds"
+  }
+]

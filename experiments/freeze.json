@@ -1,0 +1,24 @@
+{
+  "files": {
+    "docs/consumer-provenance.json": "b0b413b9a3014cedd8c54078050e4474668d4d0d5111fd51d0aaf4c528aec022",
+    "experiments/consumers.py": "34144e1df9c6b7bd89a6b4ee337da613361f4f681104e14f7021b9703a63a760",
+    "experiments/protocol.json": "9abe0e82f3d78d7bc65a545b7a3ad3642e0f412015dbda676086207050dbe7ea",
+    "experiments/study.py": "7cba36fdb6850c25962e988b4b0c030092ffd51722f0d97b865cc56113f50fc4",
+    "fixtures/ai01-tasks.json": "60c40fe30e9ccc9a534322dc5be1009b372b6e942dff96f69c56b3b0366bddfb",
+    "pyproject.toml": "6875413acc9f5028b397995e08b214af0bc63928023ef9883a75b4a9dde3abc7",
+    "scripts/consumers.py": "b178df2f6a352f723da83a82adc1a567543ad10b924ab814277db99549dcab17",
+    "src/decision_runtime/__init__.py": "f6c2cc204485fcd4cc54672764db2c644f17d2ee21c6773bde047830f93f4e1e",
+    "src/decision_runtime/__main__.py": "3129adff95e0f38b87ab34cddfc27082c7892bcaec267ff5d40f160fdf55b44a",
+    "src/decision_runtime/adapters.py": "3fcf7bb43f40203cd8856e98349193fbb01cfe50d7d162ba76851aad5041655a",
+    "src/decision_runtime/cli.py": "1012473b6bd23402733ae0b033a4cc308395a1a919bcc99fb582dd90667c84f0",
+    "src/decision_runtime/fixtures.py": "5c59a9ece077067f63d99f43fdf18ee98aa1f071e78303aad4a75c19dd71790b",
+    "src/decision_runtime/policies.py": "8b3069684de7762a0cb5df1aa5aff4a49db46a72ee952b45229b318eac76a169",
+    "src/decision_runtime/runtime.py": "49509aef24c8b551b92674631f3b1de6c1f4900e80332e1c660f2f9b41e751c0",
+    "src/decision_runtime/trace.py": "dd35bc7a2ad3242a3bf137e900fecdc3351909a1c7b361a69115c2c341e8dd95",
+    "src/decision_runtime/verification.py": "dbac82170880a6e4150e2a51b5e7c989b3fd7d7194e81b1d7acc52cd529be3b3",
+    "src/decision_runtime/worker.py": "3d44ba98bf63f473b62204da05e769903e3afae38565019dc1baf51e4fab2ff1",
+    "tests/unit/test_runtime.py": "b65ce7469a18af31fc177903c6d3b5167f56bb8e9c23de7ceeb2c8f8df371742"
+  },
+  "gate": "Commit all files and this seal before running main; no outcomes opened yet",
+  "version": "fnd02-main-freeze-v1"
+}
