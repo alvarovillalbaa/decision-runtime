@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "decision-runtime"
+version = "0.1.0"
+description = "Bounded offline decisions with durable accounting and independent validation"
+requires-python = ">=3.11"
+readme = "README.md"
+dependencies = ["research-contracts==0.1.0"]
+
+[project.scripts]
+decision-runtime = "decision_runtime.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,19 @@
+{
+  "files": {
+    "experiments/consumers.py": "34144e1df9c6b7bd89a6b4ee337da613361f4f681104e14f7021b9703a63a760",
+    "experiments/protocol.json": "4726d1c7597544b8e7d0d3c6daf2f1eddaff43b02ddfc0bb4503206f516aaa21",
+    "experiments/study.py": "b903296a66d82501487145122ed587873a7c0a30e2b2a04b5b723fa005ac606b",
+    "src/decision_runtime/__init__.py": "f6c2cc204485fcd4cc54672764db2c644f17d2ee21c6773bde047830f93f4e1e",
+    "src/decision_runtime/__main__.py": "6d8b7d7846a845059d7a3107143f11131f63c5511d669b44085b15ec5e3d2279",
+    "src/decision_runtime/adapters.py": "3fcf7bb43f40203cd8856e98349193fbb01cfe50d7d162ba76851aad5041655a",
+    "src/decision_runtime/cli.py": "1012473b6bd23402733ae0b033a4cc308395a1a919bcc99fb582dd90667c84f0",
+    "src/decision_runtime/fixtures.py": "5c59a9ece077067f63d99f43fdf18ee98aa1f071e78303aad4a75c19dd71790b",
+    "src/decision_runtime/policies.py": "87f60755b9cf24f9d41a51b697d1bf57bf57d2783ef0441a67a32df942412e81",
+    "src/decision_runtime/runtime.py": "d0296a6b1d1201d9a33b1bbfd25dbac7fc8de937bb2ada2fb3ebf0784a03392d",
+    "src/decision_runtime/trace.py": "004c19cf46d5d4032c72a13c5e61213eb32b6a0b703c811f8fc2eb7546df9078",
+    "src/decision_runtime/verification.py": "dbac82170880a6e4150e2a51b5e7c989b3fd7d7194e81b1d7acc52cd529be3b3",
+    "src/decision_runtime/worker.py": "9326d4593c310e3bb1bd9b1d8b75f4d5c84e9f7f4c47641c8f00dc3aa34210ff",
+    "tests/unit/test_runtime.py": "b799b75798f75a731ec35bcc5925ec8782e4c63d06b8ac8c9bc0ddaac26150de"
+  },
+  "note": "Exact exploratory working-tree source captured after pilot and before execution containment changes; original execution revision identifies baseline Git HEAD, not a clean source snapshot."
+}
