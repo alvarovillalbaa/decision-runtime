@@ -15,6 +15,11 @@ def denied(*args, **kwargs):
     raise PermissionError("verification_network_disabled")
 
 
+class DisabledSocket(socket.socket):
+    def __new__(cls, *args, **kwargs):
+        raise PermissionError("verification_network_disabled")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--contracts-src", required=True)
@@ -22,7 +27,7 @@ def main():
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
     sys.path[:0] = [str(root / "src"), args.contracts_src, args.site_packages]
-    socket.socket = denied
+    socket.socket = DisabledSocket
     socket.create_connection = denied
     import decision_runtime
     import research_contracts

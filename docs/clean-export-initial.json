@@ -1,0 +1,15 @@
+{
+  "fresh_installation": false,
+  "mode": "Gitless source export with explicit existing FND-01 source and read-only installed validator dependencies",
+  "network": "disabled-in-verifier-and-workers",
+  "portability": "Absolute machine-local paths redacted; failure code and traceback structure retained.",
+  "python": "3.12.14 (main, Aug 12 2026, 13:57:54) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "raw_receipt_sha256": "2b2351d0e66d3cfe7d80984a4c4efabc9932557e9579a3eebf889b26bd7385e2",
+  "returncode": 1,
+  "source_archive_sha256": "3af5e9e65e6da5f8174cafac202fb9b21ec487ff707dd4b3e5a87815378e0ef1",
+  "source_revision": "a06958065139177b9e782e76edac23ffd3242a5f",
+  "status": "FAIL",
+  "stderr": "Traceback (most recent call last):\n  File \"<source-export>/scripts/isolated_check.py\", line 52, in <module>\n    main()\n  File \"<source-export>/scripts/isolated_check.py\", line 27, in main\n    import decision_runtime\n  File \"<source-export>/src/decision_runtime/__init__.py\", line 3, in <module>\n    from .runtime import Runtime\n  File \"<source-export>/src/decision_runtime/runtime.py\", line 12, in <module>\n    from jsonschema import Draft202012Validator\n  File \"<validator-site-packages>/jsonschema/__init__.py\", line 16, in <module>\n    from jsonschema.validators import (\n  File \"<validator-site-packages>/jsonschema/validators.py\", line 12, in <module>\n    from urllib.request import urlopen\n  File \"<python-base>/lib/python3.12/urllib/request.py\", line 88, in <module>\n    import http.client\n  File \"<python-base>/lib/python3.12/http/client.py\", line 1498, in <module>\n    import ssl\n  File \"<python-base>/lib/python3.12/ssl.py\", line 943, in <module>\n    class SSLSocket(socket):\nTypeError: function() argument 'code' must be code, not str\n",
+  "stdout": "",
+  "temporary_resources_removed": true
+}
