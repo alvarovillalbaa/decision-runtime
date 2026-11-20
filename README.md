@@ -1,5 +1,9 @@
 # decision-runtime
 
+<!-- project-family:start -->
+> **Project family:** [Engineering Research](https://github.com/alvarovillalbaa#engineering-research) · **Area:** Foundations
+<!-- project-family:end -->
+
 FND-02 v0.1.0: bounded local decisions, independent domain validation, durable
 attempt accounting and deterministic replay. The original
 [spec](docs/specs/FND-02-decision-runtime.md) defines the release requirements.
