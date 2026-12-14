@@ -1,0 +1,11 @@
+{
+  "profile": "fnd02-bound-journal/1.0.0",
+  "classification": "Exploratory exposed T2 semantic-consistency correction; no new execution or independent scientific sample",
+  "scope": "Read-only explicit-root journal/artifact audit, strict JSON/hash-chain/root checks, exact completion detail/output binding, first request/config fingerprint and all event/run/request/reference bindings",
+  "retained_semantics": "Existing0.1budget/recovery/null-action-timeout exceptions preserved; original source/API/studies unchanged",
+  "bounds": {"operations":512,"events_per_operation":4096,"bytes_per_file":2000000,"total_unique_file_bytes":64000000,"unique_artifacts":8192},
+  "counterexamples": ["Terminal detail action999 versus referenced artifact action1 accepted by old verifier", "Duplicate or malformed JSON", "Rehashed request/config/event binding mutations", "Root and symlink escapes", "File/operation/event budget refusal"],
+  "replay": "All original main216, retained pilot36 and consumer26 archived journals; no fresh workers/policies/providers or historical rewrites",
+  "change_policy": "Freeze after source review and before first diagnostic outcome; preserve first computational source/results and version later corrections",
+  "limits": ["Semantic consistency is not authenticity; a trusted storage owner can rewrite a mutually consistent history", "No registration-completeness discovery beyond supplied roots; no domain/physical validation or execution authority", "No concurrent adversarial root mutation or atomic snapshot guarantee"]
+}

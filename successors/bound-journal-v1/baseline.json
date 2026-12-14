@@ -1,0 +1,26 @@
+{
+  "package_files": {
+    "decision_runtime/__init__.py": "f6c2cc204485fcd4cc54672764db2c644f17d2ee21c6773bde047830f93f4e1e",
+    "decision_runtime/__main__.py": "3129adff95e0f38b87ab34cddfc27082c7892bcaec267ff5d40f160fdf55b44a",
+    "decision_runtime/adapters.py": "3fcf7bb43f40203cd8856e98349193fbb01cfe50d7d162ba76851aad5041655a",
+    "decision_runtime/cli.py": "1012473b6bd23402733ae0b033a4cc308395a1a919bcc99fb582dd90667c84f0",
+    "decision_runtime/fixtures.py": "5c59a9ece077067f63d99f43fdf18ee98aa1f071e78303aad4a75c19dd71790b",
+    "decision_runtime/policies.py": "8b3069684de7762a0cb5df1aa5aff4a49db46a72ee952b45229b318eac76a169",
+    "decision_runtime/runtime.py": "49509aef24c8b551b92674631f3b1de6c1f4900e80332e1c660f2f9b41e751c0",
+    "decision_runtime/trace.py": "dd35bc7a2ad3242a3bf137e900fecdc3351909a1c7b361a69115c2c341e8dd95",
+    "decision_runtime/verification.py": "dbac82170880a6e4150e2a51b5e7c989b3fd7d7194e81b1d7acc52cd529be3b3",
+    "decision_runtime/worker.py": "3d44ba98bf63f473b62204da05e769903e3afae38565019dc1baf51e4fab2ff1",
+    "research_contracts/__init__.py": "bc1a9cf71ab0503b2932fd316280877e982161b54762091266c8cb7a3951a89a",
+    "research_contracts/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+    "research_contracts/cli.py": "dc0bea44f6537735a8bfdd564c674736609a212d3ccc16e2633650b9bc912a07",
+    "research_contracts/schemas/artifact.schema.json": "529222f78c2e1d3d7ad97aac744f76381a9936810ad8e61789c09ee7b9e12986",
+    "research_contracts/schemas/common.schema.json": "b075858254a8a19207b18a48d5c6879a8b779a39eaf5aa52d0c550dd7005985b",
+    "research_contracts/schemas/dataset.schema.json": "f60816219ef12fab43da9af1baf555f04b0e387e00efd404a54f13ddfd0dd197",
+    "research_contracts/schemas/decision-request.schema.json": "9e6219d64b237e3bfe29ae849554c0be64c38fc3c4cc9f655bebed8c8e31392c",
+    "research_contracts/schemas/decision-response.schema.json": "bdfcccc1ae3450f0edd341453d02df5a52a7d7a9f586655ec9cb8f80a3da711e",
+    "research_contracts/schemas/experiment.schema.json": "40e5e502f853bd038ccf568271bd5860fbef5d344e34414aa02a4da0542adc3f",
+    "research_contracts/schemas/result.schema.json": "ea643f98d2f7012d2ea306d208ac071060fdae766673a7b75b50559c937ad51b",
+    "research_contracts/schemas/trace-event.schema.json": "d47ad25bc6cdb82fcec7331c235b05fb8a1d5a8a2909c6b7e5734d61ef930436",
+    "research_contracts/validator.py": "d4ea2e97d3104d800ae55299f56425086a97dd0418731ed63eeb6645edb7c8be"
+  }
+}
