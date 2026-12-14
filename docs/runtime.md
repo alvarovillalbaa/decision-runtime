@@ -1,5 +1,11 @@
 # Execution contract v0.1.0
 
+Last updated: 2026-11-16
+
+These are the retained 0.1.0 execution semantics. The opt-in
+[bound-journal profile](bound-journal-v1.md) strengthens archived-evidence
+consistency checks without changing execution, cancellation or authority.
+
 `Runtime(root).run(request, configuration, adapter, domain, tools={}, operation="decision", cancel=...)`
 accepts the immutable FND-01 0.1.0 decision request. The caller registers an
 experiment and exact configuration before execution. This release requires
