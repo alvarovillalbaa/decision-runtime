@@ -1,0 +1,27 @@
+{
+  "archives": {
+    "reports/consumers": {
+      "file_set_sha256": "3a9fc917538919aeb408a9862a2810b8145d1931e89359a84087c2c863d4902f",
+      "files": 208
+    },
+    "reports/main/ledger": {
+      "file_set_sha256": "a7377beb111a1fafeb493ca81f35dc8af8e483e1c255a44ba518f817b997539c",
+      "files": 1403
+    },
+    "reports/pilot/ledger": {
+      "file_set_sha256": "f79f72b8b744b2bd81f31568d7cf3f8afd471f8475b2d8d743b53c3198e2b8e0",
+      "files": 243
+    }
+  },
+  "files": {
+    "baseline.json": "3e5660566c750614e506e57e1223ce00a59b2b49b9f00a9a2b35a51b09d975d3",
+    "bound_journal.py": "74744f6966511c5ab7586af7315b04e4290e662728bbc98d3a8a0aa2c7231494",
+    "probes.py": "593d35ff925dadcb984a900645f667622425f3072b1661f1d1b82558927a2b2d",
+    "protocol.json": "6282357ad05bff3fa37ec0b56ab5d0ae3798cd11c7db9f5eb2e81cccba43d23b",
+    "study.py": "4a6441e8f1783a73ef321f0894a73c58c6176be90de923b10ea13382f35b6947",
+    "tests/test_bound.py": "6cf06dcede0ad31902cc4b1d5b691da20385dc936d83421bdf57e3ac0f16256e"
+  },
+  "frozen_at": "2026-11-16T20:52:48.627196Z",
+  "profile": "fnd02-bound-journal/1.0.0",
+  "registration": "Local source/input-set hash seal after exposed tests and same-team review, before first diagnostics; no commit or independent scientific preregistration"
+}

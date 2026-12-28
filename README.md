@@ -4,12 +4,19 @@
 > **Project family:** [Engineering Research](https://github.com/alvarovillalbaa#engineering-research) · **Area:** Foundations
 <!-- project-family:end -->
 
+Last updated: 2026-11-16
+
 FND-02 v0.1.0: bounded local decisions, independent domain validation, durable
 attempt accounting and deterministic replay. The original
 [spec](docs/specs/FND-02-decision-runtime.md) defines the release requirements.
 
 Only synthetic offline decisions are enabled. No model credentials, service,
 database, hosted provider or physical actuation is required.
+
+The opt-in [bound-journal checker](successors/bound-journal-v1/README.md) adds
+strict archived-response/artifact consistency and bounded reference checks.
+Its [migration note](docs/bound-journal-v1.md) preserves the original runtime,
+verifier and first outcomes; existing consumers are not automatically migrated.
 
 Requires Python 3.11+ on POSIX and `research-contracts==0.1.0`. In an existing
 compatible environment, without installing into a shared interpreter:
