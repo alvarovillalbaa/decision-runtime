@@ -53,3 +53,5 @@ Two scripted error mechanisms and a classical policy enable the complete
 offline comparison. They are not hosted models. Paid providers, training,
 untrusted native plugins, flight control and physical/production deployment
 require separate selection and evidence. No redistribution license is assigned.
+
+[References](REFERENCES.md) · [Sources](SOURCES.md) · [Evidence limits](GAPS.md)
